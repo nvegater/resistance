@@ -175,7 +175,9 @@ export function ParticipantsTable({
       {/* Starts closed in an anonymous survey: nobody needs the single rows to read
           the dashboard, and open they push everything else off the screen. */}
       <Card>
-        <CardContent className="overflow-x-auto pt-6">
+        {/* relative keeps the screen-reader labels inside this scroll area. Without it
+            they are positioned against the page and make it wider than a phone screen. */}
+        <CardContent className="relative overflow-x-auto pt-6">
           <table className="w-full caption-bottom text-sm">
             <caption className="sr-only">{t.results.participants.tableCaption}</caption>
             <thead>
