@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { RouteIcon, ScanSearchIcon, type LucideIcon } from "lucide-react";
 import { AmpelBadge } from "@/components/domain/ampel";
 import { ProfileTag } from "@/components/domain/profile";
 import { ResultsSection } from "@/components/results/results-section";
@@ -39,8 +40,8 @@ export function Roadmap({
 
 /**
  * One Mischprofil as two chapters side by side, the way the client sketched it
- * (protocol item 18): the risk analysis on the left, the development path on the
- * right. The first row of each chapter is the profile change itself: „vom
+ * (protocol items 18 and 24): the risk analysis on the left, the development path on
+ * the right. The first row of each chapter is the profile change itself: „vom
  * Status-Ängstlichen“ on the left becomes „zum Beziehungs-Gestalter“ on the right.
  * Below the md breakpoint the two chapters stack, left chapter first.
  */
@@ -54,18 +55,13 @@ export function RoadmapEntry({
   compact?: boolean;
 }) {
   const { mapping, muster } = card;
-  const people =
-    mode === "named" && card.participantNames.length > 0
-      ? card.participantNames.join(", ")
-      : card.participantIndexes
-          .map((index) => fill(t.results.participants.participantLabel, { index }))
-          .join(", ");
+  const people = listParticipants(card.participantIndexes, card.participantNames, mode);
   const peopleTerm =
     mode === "named" ? t.results.roadmap.rowAffectedNamed : t.results.roadmap.rowAffected;
 
   const body = (
-    <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-      <Chapter title={t.results.roadmap.chapterRisk}>
+    <div className="grid gap-4 md:grid-cols-2">
+      <Chapter title={t.results.roadmap.chapterRisk} icon={ScanSearchIcon}>
         <div>
           <dt className="font-medium">{t.results.roadmap.rowProfiles}</dt>
           <dd className="mt-1 flex flex-col gap-1 text-muted-foreground">
@@ -83,7 +79,7 @@ export function RoadmapEntry({
         <Row term={t.results.roadmap.rowGoal} detail={mapping.ziel} />
       </Chapter>
 
-      <Chapter title={t.results.roadmap.chapterJourney}>
+      <Chapter title={t.results.roadmap.chapterJourney} icon={RouteIcon}>
         <div>
           <dt className="font-medium">{t.results.roadmap.rowRoles}</dt>
           <dd className="mt-1 flex flex-col gap-1 text-muted-foreground">
@@ -112,10 +108,10 @@ export function RoadmapEntry({
   return (
     <Card>
       <CardHeader>
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        {/* The badge stands right beside the title, not at the far end (protocol item 24). */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h3 className="text-lg font-medium">
-            <span className="sr-only">{t.results.roadmap.srMischprofil}</span>
-            {muster.name}
+            {fill(t.results.roadmap.cardTitle, { name: muster.name })}
           </h3>
           <AmpelBadge ampel={mapping.ampel} />
         </div>
@@ -125,12 +121,39 @@ export function RoadmapEntry({
   );
 }
 
-/** One of the two chapters of a Roadmap card: a heading and its rows. */
-function Chapter({ title, children }: { title: string; children: ReactNode }) {
+/** „Anna, Ben“ in named mode, otherwise „Teilnehmer 3, Teilnehmer 7“. */
+export function listParticipants(
+  indexes: number[],
+  names: string[],
+  mode: "anonymous" | "named",
+): string {
+  if (mode === "named" && names.length > 0) return names.join(", ");
+  return indexes
+    .map((index) => fill(t.results.participants.participantLabel, { index }))
+    .join(", ");
+}
+
+/**
+ * One of the two chapters of a Roadmap card, in a frame of its own with the heading in
+ * a grey bar. The client asked that the risk analysis and the development path be
+ * clearly separate (protocol item 24).
+ */
+function Chapter({
+  title,
+  icon: Icon,
+  children,
+}: {
+  title: string;
+  icon: LucideIcon;
+  children: ReactNode;
+}) {
   return (
-    <div className="space-y-3">
-      <h4 className="border-b pb-2 font-semibold">{title}</h4>
-      <dl className="space-y-3 text-sm">{children}</dl>
+    <div className="overflow-hidden rounded-lg border bg-card">
+      <h4 className="flex items-center gap-2 border-b bg-muted px-4 py-2 font-semibold">
+        <Icon aria-hidden="true" className="size-4 shrink-0" />
+        {title}
+      </h4>
+      <dl className="space-y-3 p-4 text-sm">{children}</dl>
     </div>
   );
 }

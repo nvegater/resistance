@@ -21,7 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { AMPEL_LABEL, AMPEL_PHASE, VOLCANO_LEGEND } from "@/lib/domain/mapping";
+import { AMPEL_LABEL, AMPEL_PHASE, AMPEL_VALUES, VOLCANO_LEGEND } from "@/lib/domain/mapping";
 import type { SurveyResults } from "@/lib/domain/scoring";
 import { LOCALE, t } from "@/lib/i18n";
 
@@ -56,19 +56,22 @@ export function Fruehwarnsystem({ results }: { results: SurveyResults }) {
           warning system, so they share this section (protocol item 14). */}
       <KpiRow results={results} />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <h3 className="font-medium">{t.volcano.cardTitle}</h3>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <VolcanoDiagram
-              phase={phase}
-              ampelCounts={results.ampelCounts}
-              total={results.total}
-              className="h-auto w-full"
-            />
+      {/* The texts stand to the right of the volcano, in the order the drawing shows
+          its parts from top to bottom, and the distribution moves below the volcano
+          (protocol item 23). */}
+      <Card>
+        <CardHeader>
+          <h3 className="font-medium">{t.volcano.cardTitle}</h3>
+        </CardHeader>
+        <CardContent className="grid gap-6 lg:grid-cols-2 lg:items-start">
+          <VolcanoDiagram
+            phase={phase}
+            ampelCounts={results.ampelCounts}
+            total={results.total}
+            className="h-auto w-full"
+          />
 
+          <div className="space-y-4">
             {phase ? (
               <p>
                 <AmpelBadge ampel={phase} withPhase className="text-base" />
@@ -78,7 +81,20 @@ export function Fruehwarnsystem({ results }: { results: SurveyResults }) {
                 {t.results.fruehwarnsystem.phasePending}
               </p>
             )}
-            <p className="text-sm text-muted-foreground">{t.volcano.explanation}</p>
+
+            {/* The client's own explanation of the volcano (protocol item 20). */}
+            <div className="space-y-3 text-sm text-muted-foreground">
+              <p>{t.volcano.explanationIntro}</p>
+              <ul className="space-y-2">
+                {AMPEL_VALUES.map((ampel) => (
+                  <li key={ampel} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <AmpelBadge ampel={ampel} />
+                    <span>{t.volcano.phases[ampel]}</span>
+                  </li>
+                ))}
+              </ul>
+              <p>{t.volcano.explanationOutro}</p>
+            </div>
 
             <dl className="space-y-3 border-t pt-4 text-sm">
               {VOLCANO_LEGEND.map((entry) => (
@@ -88,80 +104,80 @@ export function Fruehwarnsystem({ results }: { results: SurveyResults }) {
                 </div>
               ))}
             </dl>
-          </CardContent>
-        </Card>
+          </div>
+        </CardContent>
+      </Card>
 
-        <Card>
-          <CardHeader>
-            <h3 className="font-medium">{t.results.fruehwarnsystem.distributionTitle}</h3>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {chartData.length > 0 ? (
-              <ChartContainer
-                config={chartConfig}
-                className="mx-auto aspect-square max-h-[240px]"
-              >
-                <PieChart>
-                  <ChartTooltip content={<ChartTooltipContent nameKey="ampel" />} />
-                  <Pie data={chartData} dataKey="count" nameKey="ampel" innerRadius={55}>
-                    {chartData.map((entry) => (
-                      <Cell
-                        key={entry.ampel}
-                        fill={AMPEL_STYLE[entry.ampel].chart}
-                        stroke={AMPEL_STYLE[entry.ampel].outline}
-                        strokeWidth={2}
-                      />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ChartContainer>
-            ) : null}
+      <Card>
+        <CardHeader>
+          <h3 className="font-medium">{t.results.fruehwarnsystem.distributionTitle}</h3>
+        </CardHeader>
+        <CardContent className="grid gap-6 md:grid-cols-2 md:items-center">
+          {chartData.length > 0 ? (
+            <ChartContainer
+              config={chartConfig}
+              className="mx-auto aspect-square w-full max-w-[240px]"
+            >
+              <PieChart>
+                <ChartTooltip content={<ChartTooltipContent nameKey="ampel" />} />
+                <Pie data={chartData} dataKey="count" nameKey="ampel" innerRadius={55}>
+                  {chartData.map((entry) => (
+                    <Cell
+                      key={entry.ampel}
+                      fill={AMPEL_STYLE[entry.ampel].chart}
+                      stroke={AMPEL_STYLE[entry.ampel].outline}
+                      strokeWidth={2}
+                    />
+                  ))}
+                </Pie>
+              </PieChart>
+            </ChartContainer>
+          ) : null}
 
-            <Table>
-              <TableCaption>{t.results.fruehwarnsystem.tableCaption}</TableCaption>
-              <TableHeader>
-                <TableRow>
-                  <TableHead scope="col">{t.results.fruehwarnsystem.colVolcanoModel}</TableHead>
-                  <TableHead scope="col">{t.results.fruehwarnsystem.colColor}</TableHead>
-                  <TableHead scope="col" className="text-right">
-                    {t.results.fruehwarnsystem.colCount}
-                  </TableHead>
-                  <TableHead scope="col" className="text-right">
-                    {t.results.fruehwarnsystem.colPercent}
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {results.ampelCounts.map((entry) => (
-                  <TableRow key={entry.ampel}>
-                    <TableCell>{AMPEL_PHASE[entry.ampel].phase}</TableCell>
-                    <TableCell>
-                      <AmpelBadge ampel={entry.ampel} />
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">{entry.count}</TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {entry.percent.toLocaleString(LOCALE, { minimumFractionDigits: 1 })} %
-                    </TableCell>
-                  </TableRow>
-                ))}
-                <TableRow>
-                  <TableCell className="font-medium">{t.results.fruehwarnsystem.total}</TableCell>
-                  <TableCell />
-                  <TableCell className="text-right font-medium tabular-nums">
-                    {results.total}
+          <Table>
+            <TableCaption>{t.results.fruehwarnsystem.tableCaption}</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead scope="col">{t.results.fruehwarnsystem.colVolcanoModel}</TableHead>
+                <TableHead scope="col">{t.results.fruehwarnsystem.colColor}</TableHead>
+                <TableHead scope="col" className="text-right">
+                  {t.results.fruehwarnsystem.colCount}
+                </TableHead>
+                <TableHead scope="col" className="text-right">
+                  {t.results.fruehwarnsystem.colPercent}
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {results.ampelCounts.map((entry) => (
+                <TableRow key={entry.ampel}>
+                  <TableCell>{AMPEL_PHASE[entry.ampel].phase}</TableCell>
+                  <TableCell>
+                    <AmpelBadge ampel={entry.ampel} />
                   </TableCell>
-                  <TableCell className="text-right font-medium tabular-nums">
-                    {(results.total === 0 ? 0 : 100).toLocaleString(LOCALE, {
-                      minimumFractionDigits: 1,
-                    })}{" "}
-                    %
+                  <TableCell className="text-right tabular-nums">{entry.count}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {entry.percent.toLocaleString(LOCALE, { minimumFractionDigits: 1 })} %
                   </TableCell>
                 </TableRow>
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      </div>
+              ))}
+              <TableRow>
+                <TableCell className="font-medium">{t.results.fruehwarnsystem.total}</TableCell>
+                <TableCell />
+                <TableCell className="text-right font-medium tabular-nums">
+                  {results.total}
+                </TableCell>
+                <TableCell className="text-right font-medium tabular-nums">
+                  {(results.total === 0 ? 0 : 100).toLocaleString(LOCALE, {
+                    minimumFractionDigits: 1,
+                  })}{" "}
+                  %
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
     </ResultsSection>
   );
 }

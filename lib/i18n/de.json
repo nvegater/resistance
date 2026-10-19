@@ -231,9 +231,9 @@
       "title": "Change-Risiko-Roadmap",
       "description": "Für jedes vorkommende Mischprofil zwei Kapitel nebeneinander: links die Risikoanalyse mit Bedrohung und Intervention, rechts der Entwicklungsweg mit den neuen Rollen und der Entwicklungsstory. Rote Mischprofile zuerst.",
       "pending": "Sobald die erste Antwort eingeht, erscheinen hier die Maßnahmen.",
-      "srMischprofil": "Mischprofil: ",
-      "chapterRisk": "Mischprofil – Risikoanalyse",
-      "chapterJourney": "Journey – Entwicklungsweg",
+      "cardTitle": "Mischprofil: {name}",
+      "chapterRisk": "Risikoanalyse",
+      "chapterJourney": "Entwicklungsweg",
       "rowProfiles": "Profil dominant + zweitdominant",
       "rowRoles": "Entwicklungsrollen (Profil-Wandel)",
       "from": "vom",
@@ -247,6 +247,15 @@
       "rowAffected": "Betroffene Teilnehmende",
       "rowAffectedNamed": "Betroffene",
       "rowTimeframe": "Zeitraum"
+    },
+    "workshops": {
+      "title": "Intervention – Workshop-Gruppen",
+      "description": "Die Mischprofile der Change-Risiko-Roadmap, gruppiert nach ihrer Intervention. Mischprofile mit identischem Workshop stehen in derselben Zeile.",
+      "tableCaption": "Jede Intervention, die in dieser Befragung vorkommt, mit ihren Mischprofilen. Rote zuerst, dann nach Zahl der Teilnehmenden.",
+      "colWorkshop": "Intervention – Workshop",
+      "colMischprofile": "Mischprofile",
+      "colAmpel": "Ampel",
+      "colParticipants": "Teilnehmende"
     },
     "feedback": {
       "title": "Feedback zur Wirkung",
@@ -343,10 +352,16 @@
   "volcano": {
     "cardTitle": "Vulkanmodell",
     "emptyHeading": "Das Vulkanmodell",
-    "explanation": "Der ganze Vulkan trägt die Farbe der Gesamtphase. Die Magmakammer nennt, wie viele Teilnehmende in dieser Phase sind; wie hoch das Magma im Schlot steht und was aus dem Krater kommt, zeigt dieselbe Phase. Die Verteilung aller Ampelwerte steht rechts daneben.",
+    "explanationIntro": "Die Vulkanfarbe repräsentiert die überwiegende durchschnittliche Ampelfarbe aller Teilnehmer. Sie zeigt, in welcher Phase sich die Gruppe insgesamt befindet:",
+    "phases": {
+      "ROT": "Akute Eruption: Hohe Belastung, Konflikte, Eskalationsrisiken",
+      "GELB": "Brodelnde Phase: Spannungen, Unsicherheiten, Verzögerungen",
+      "GRÜN": "Stabile Phase: Produktive Spannung, keine Eskalation"
+    },
+    "explanationOutro": "Die Magmakammer zeigt, wie viele Teilnehmer in dieser Phase sind. Der Magmastand im Schlot und die Aktivität am Krater spiegeln dieselbe Phase wider. Die Verteilung aller Ampelfarben wird unten angezeigt.",
     "srTitle": "Vulkanmodell: {ampel} · {phase}",
     "srTitleEmpty": "Vulkanmodell: noch keine Antworten",
-    "srDescription": "Querschnitt durch einen Vulkan. Die Magmakammer unter der Erdoberfläche trägt die Farbe der Gesamtphase: {chamber}. Am Krater zeigt die Darstellung {crater}. Alle Zahlen stehen auch in der Tabelle daneben.",
+    "srDescription": "Querschnitt durch einen Vulkan. Die Magmakammer unter der Erdoberfläche trägt die Farbe der Gesamtphase: {chamber}. Am Krater zeigt die Darstellung {crater}. Alle Zahlen stehen auch in der Tabelle darunter.",
     "chamber": "{ampel}, {phase}, {count} von {total} Teilnehmenden",
     "chamberEmpty": "noch leer, weil noch keine Antworten vorliegen",
     "zone1Short": "Zone 1",
@@ -358,12 +373,12 @@
     },
     "legend": [
       {
-        "title": "Zone 1 — Magmakammer (unsichtbare Ebene)",
-        "text": "Emotionen, Bedürfnisse, Werte, Identität, Ängste, Machtfragen. Energiequelle und Risikoquelle."
-      },
-      {
         "title": "Zone 2 — Vulkanstruktur (sichtbare Ebene)",
         "text": "Verhalten, Konflikte, Prozesse, Kommunikation, Rollen. Symptome und Ausdrucksformen."
+      },
+      {
+        "title": "Zone 1 — Magmakammer (unsichtbare Ebene)",
+        "text": "Emotionen, Bedürfnisse, Werte, Identität, Ängste, Machtfragen. Energiequelle und Risikoquelle."
       },
       {
         "title": "Druckreduktion (Pfeil nach oben, −)",

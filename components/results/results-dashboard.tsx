@@ -11,6 +11,7 @@ import { ProfileGlossary } from "@/components/results/profile-glossary";
 import { ProfileWeighting } from "@/components/results/profile-weighting";
 import { Roadmap } from "@/components/results/roadmap";
 import { VolcanoDiagram } from "@/components/results/volcano-diagram";
+import { WorkshopGroups } from "@/components/results/workshop-groups";
 import { Card, CardContent } from "@/components/ui/card";
 import { VOLCANO_LEGEND } from "@/lib/domain/mapping";
 import { fill, t } from "@/lib/i18n";
@@ -58,7 +59,7 @@ export function ResultsDashboard({
         <Card>
           <CardContent className="space-y-4 pt-6">
             <h2 className="text-lg font-medium">{t.results.emptyTitle}</h2>
-            <p className="max-w-prose text-muted-foreground">{t.results.emptyText}</p>
+            <p className="text-muted-foreground">{t.results.emptyText}</p>
             <div className="border-t pt-4">
               <h3 className="mb-3 font-medium">{t.volcano.emptyHeading}</h3>
               <VolcanoDiagram
@@ -80,13 +81,15 @@ export function ResultsDashboard({
         </Card>
       ) : (
         <>
-          {/* Protocol items 14 and 16 set this order: the warning system first,
-              then what the letters mean, the Mischprofil-Matrix, the measures, the
-              answers, and the two detail sections closed at the end. */}
+          {/* Protocol items 14, 16 and 25 set this order: the warning system first,
+              then what the letters mean, the Mischprofil-Matrix, the measures and
+              their workshop groups, the answers, and the two detail sections closed
+              at the end. */}
           <Fruehwarnsystem results={results} />
           <ProfileGlossary />
           <MischprofilMatrix results={results} />
           <Roadmap results={results} mode={survey.mode} />
+          <WorkshopGroups results={results} mode={survey.mode} />
           {/* The feedback measures whether those measures worked, so it follows them. */}
           <FeedbackSection feedback={feedback} feedbackUrls={survey.feedbackUrls} />
           <ItemSummary results={results} />

@@ -231,9 +231,9 @@
       "title": "Change Risk Roadmap",
       "description": "For each mixed profile that occurs, two chapters side by side: on the left the risk analysis with threat and intervention, on the right the development path with the new roles and the development story. Red mixed profiles come first.",
       "pending": "As soon as the first response arrives, the measures appear here.",
-      "srMischprofil": "Mixed profile: ",
-      "chapterRisk": "Mixed profile – risk analysis",
-      "chapterJourney": "Journey – development path",
+      "cardTitle": "Mixed profile: {name}",
+      "chapterRisk": "Risk analysis",
+      "chapterJourney": "Development path",
       "rowProfiles": "Dominant + second-dominant profile",
       "rowRoles": "Development roles (profile change)",
       "from": "from the",
@@ -247,6 +247,15 @@
       "rowAffected": "Participants affected",
       "rowAffectedNamed": "Affected",
       "rowTimeframe": "Timeframe"
+    },
+    "workshops": {
+      "title": "Intervention – Workshop groups",
+      "description": "The mixed profiles of the Change Risk Roadmap, grouped by their intervention. Mixed profiles with the identical workshop stand in the same row.",
+      "tableCaption": "Every intervention that occurs in this survey, with its mixed profiles. Red first, then by number of participants.",
+      "colWorkshop": "Intervention – Workshop",
+      "colMischprofile": "Mixed profiles",
+      "colAmpel": "Traffic light",
+      "colParticipants": "Participants"
     },
     "feedback": {
       "title": "Impact feedback",
@@ -343,10 +352,16 @@
   "volcano": {
     "cardTitle": "Volcano model",
     "emptyHeading": "The volcano model",
-    "explanation": "The whole volcano carries the color of the overall phase. The magma chamber says how many participants are in that phase; how high the magma stands in the vent and what comes out of the crater show the same phase. The distribution of all traffic-light values stands beside it on the right.",
+    "explanationIntro": "The color of the volcano represents the dominant average traffic-light rating across all participants. It reflects the collective risk level of the group — not the profile of an individual. Phase Definitions:",
+    "phases": {
+      "ROT": "Acute Eruption: High strain, conflicts, escalation risks",
+      "GELB": "Bubbling Phase: Tensions, uncertainties, delays",
+      "GRÜN": "Stable Phase: Productive tension, no escalation"
+    },
+    "explanationOutro": "The magma chamber shows how many participants are currently in this phase. The height of the magma in the vent and the activity at the crater represent the same phase. The distribution of all traffic-light values is displayed below.",
     "srTitle": "Volcano model: {ampel} · {phase}",
     "srTitleEmpty": "Volcano model: no responses yet",
-    "srDescription": "Cross-section through a volcano. The magma chamber below the ground carries the color of the overall phase: {chamber}. At the crater the drawing shows {crater}. Every number also stands in the table beside it.",
+    "srDescription": "Cross-section through a volcano. The magma chamber below the ground carries the color of the overall phase: {chamber}. At the crater the drawing shows {crater}. Every number also stands in the table below it.",
     "chamber": "{ampel}, {phase}, {count} of {total} participants",
     "chamberEmpty": "still empty, because no responses have arrived yet",
     "zone1Short": "Zone 1",
@@ -358,12 +373,12 @@
     },
     "legend": [
       {
-        "title": "Zone 1 — Magma chamber (invisible layer)",
-        "text": "Emotions, needs, values, identity, fears, power dynamics. Source of energy and source of risk."
-      },
-      {
         "title": "Zone 2 — Volcano structure (visible layer)",
         "text": "Behaviour, conflicts, processes, communication, roles. Symptoms and forms of expression."
+      },
+      {
+        "title": "Zone 1 — Magma chamber (invisible layer)",
+        "text": "Emotions, needs, values, identity, fears, power dynamics. Source of energy and source of risk."
       },
       {
         "title": "Pressure reduction (arrow upward, −)",

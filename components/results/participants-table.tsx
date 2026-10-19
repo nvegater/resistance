@@ -243,7 +243,11 @@ export function ParticipantsTable({
                       className="border-b bg-muted/40"
                     >
                       <td colSpan={row.getAllCells().length} className="px-4 py-4">
-                        <h3 className="mb-3 font-medium">{card?.muster.name}</h3>
+                        <h3 className="mb-3 font-medium">
+                          {card
+                            ? fill(t.results.roadmap.cardTitle, { name: card.muster.name })
+                            : null}
+                        </h3>
                         {card ? <RoadmapEntry card={card} mode={mode} compact /> : null}
                       </td>
                     </tr>

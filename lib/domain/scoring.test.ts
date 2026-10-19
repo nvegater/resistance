@@ -114,6 +114,13 @@ describe("scoring the example run", () => {
     expect(results.roadmap.reduce((sum, card) => sum + card.count, 0)).toBe(15);
   });
 
+  it("makes one workshop group per pair, because no pair occurs in both orders", () => {
+    expect(results.workshopGroups).toHaveLength(11);
+    expect(results.workshopGroups[0].intervention).toBe(lookupMapping("E", "F").intervention);
+    expect(results.workshopGroups[0].count).toBe(3);
+    expect(results.workshopGroups.reduce((sum, group) => sum + group.count, 0)).toBe(15);
+  });
+
   it("puts the three E to F participants first and names their pattern", () => {
     const first = results.roadmap[0];
     expect(first.orderedPair).toBe("E>F");
@@ -216,6 +223,18 @@ describe("both orders of one pair", () => {
     expect(first.mapping).toBe(secondCard.mapping);
     expect(first.mapping.ampel).toBe("ROT");
     expect(first.muster.name).not.toBe(secondCard.muster.name);
+  });
+
+  it("puts A to E and E to A into one workshop group, because they share the intervention", () => {
+    expect(both.workshopGroups).toHaveLength(1);
+    const [group] = both.workshopGroups;
+    expect(group.intervention).toBe(lookupMapping("A", "E").intervention);
+    expect(group.ampel).toBe("ROT");
+    expect(group.count).toBe(2);
+    expect(group.mischprofile.map((entry) => entry.orderedPair).sort()).toEqual([
+      "A>E",
+      "E>A",
+    ]);
   });
 
   it("lists the dominant profile's Entwicklungsrolle first", () => {

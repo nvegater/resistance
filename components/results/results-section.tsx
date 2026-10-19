@@ -40,10 +40,10 @@ export function ResultsSection({
             {title}
           </h2>
           {description ? (
-            <p className="mt-1 max-w-prose text-muted-foreground">{description}</p>
+            <p className="mt-1 text-muted-foreground">{description}</p>
           ) : null}
           {hint ? (
-            <p className="mt-2 max-w-prose text-sm text-muted-foreground">{hint}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{hint}</p>
           ) : null}
         </div>
         <Button

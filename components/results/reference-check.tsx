@@ -29,7 +29,7 @@ export function ReferenceCheck({ check }: { check: ReferenceCheckResult }) {
         <h2 id="abgleich-titel" className="text-xl font-semibold tracking-tight">
           {t.results.referenceCheck.title}
         </h2>
-        <p className="mt-1 max-w-prose text-muted-foreground">
+        <p className="mt-1 text-muted-foreground">
           {t.results.referenceCheck.description}
         </p>
       </div>
@@ -59,7 +59,7 @@ export function ReferenceCheck({ check }: { check: ReferenceCheckResult }) {
               <li key={file}>{file}</li>
             ))}
           </ul>
-          <p className="max-w-prose">{t.results.referenceCheck.contradiction}</p>
+          <p>{t.results.referenceCheck.contradiction}</p>
         </CardContent>
       </Card>
     </section>

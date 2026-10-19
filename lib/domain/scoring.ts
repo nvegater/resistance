@@ -155,6 +155,25 @@ export type RoadmapCard = {
   rollen: { code: ProfileCode; rolle: string }[];
 };
 
+/** The Mischprofile of the Roadmap that share one intervention (protocol item 25). */
+export type WorkshopGroup = {
+  intervention: string;
+  /** The most severe Ampel among the Mischprofile of the group. */
+  ampel: Ampel;
+  /** In the order of the Roadmap. */
+  mischprofile: {
+    orderedPair: OrderedPairKey;
+    dominant: ProfileCode;
+    second: ProfileCode;
+    name: string;
+    count: number;
+  }[];
+  count: number;
+  /** Positions of the participants, Mischprofil by Mischprofil, like the names below. */
+  participantIndexes: number[];
+  participantNames: string[];
+};
+
 export type ItemStat = {
   code: ItemCode;
   profile: ProfileCode;
@@ -176,6 +195,8 @@ export type SurveyResults = {
   combinations: Combination[];
   /** One card per ordered pair that occurs, ROT first and then by count. */
   roadmap: RoadmapCard[];
+  /** The Roadmap cards grouped by identical intervention, ROT first and then by count. */
+  workshopGroups: WorkshopGroup[];
   itemStats: ItemStat[];
 };
 
@@ -183,6 +204,7 @@ export type SurveyResults = {
 export function evaluateSurvey(inputs: ParticipantInput[]): SurveyResults {
   const participants = inputs.map(scoreParticipant);
   const total = participants.length;
+  const roadmap = buildRoadmap(participants);
 
   return {
     total,
@@ -191,7 +213,8 @@ export function evaluateSurvey(inputs: ParticipantInput[]): SurveyResults {
     overallAmpel: overallPhase(participants),
     profileDistribution: distributeProfiles(participants),
     combinations: countCombinations(participants),
-    roadmap: buildRoadmap(participants),
+    roadmap,
+    workshopGroups: groupWorkshops(roadmap),
     itemStats: summarizeItems(inputs),
   };
 }
@@ -285,6 +308,46 @@ function buildRoadmap(participants: ParticipantResult[]): RoadmapCard[] {
       AMPEL_SEVERITY[b.mapping.ampel] - AMPEL_SEVERITY[a.mapping.ampel] ||
       b.count - a.count ||
       a.orderedPair.localeCompare(b.orderedPair),
+  );
+}
+
+/**
+ * Puts Roadmap cards with exactly the same intervention text into one group. With the
+ * client's mapping that is the two orders of one pair, because all 15 texts differ.
+ */
+function groupWorkshops(roadmap: RoadmapCard[]): WorkshopGroup[] {
+  const groups = new Map<string, WorkshopGroup>();
+  for (const card of roadmap) {
+    const { intervention, ampel } = card.mapping;
+    let group = groups.get(intervention);
+    if (!group) {
+      group = {
+        intervention,
+        ampel,
+        mischprofile: [],
+        count: 0,
+        participantIndexes: [],
+        participantNames: [],
+      };
+      groups.set(intervention, group);
+    }
+    if (AMPEL_SEVERITY[ampel] > AMPEL_SEVERITY[group.ampel]) group.ampel = ampel;
+    group.mischprofile.push({
+      orderedPair: card.orderedPair,
+      dominant: card.dominant,
+      second: card.second,
+      name: card.muster.name,
+      count: card.count,
+    });
+    group.count += card.count;
+    group.participantIndexes.push(...card.participantIndexes);
+    group.participantNames.push(...card.participantNames);
+  }
+  return [...groups.values()].sort(
+    (a, b) =>
+      AMPEL_SEVERITY[b.ampel] - AMPEL_SEVERITY[a.ampel] ||
+      b.count - a.count ||
+      a.intervention.localeCompare(b.intervention),
   );
 }
 

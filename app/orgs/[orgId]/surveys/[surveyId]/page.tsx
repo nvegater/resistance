@@ -83,7 +83,7 @@ export default async function ResultsPage({
             {isReference ? <Badge variant="outline">{REFERENCE_BADGE}</Badge> : null}
           </div>
           {isLeader ? (
-            <p className="max-w-prose text-muted-foreground">{t.results.leaderDescription}</p>
+            <p className="text-muted-foreground">{t.results.leaderDescription}</p>
           ) : null}
         </div>
 

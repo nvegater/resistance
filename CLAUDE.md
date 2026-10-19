@@ -8,8 +8,10 @@ Frühwarnsystem, the volcano carries the colour of the overall phase, the weight
 are collapsed detail, the combinations table is the Mischprofil-Matrix, and the Roadmap
 is the Change-Risiko-Roadmap with two chapters side by side. On 2026-09-14 the client's
 form 2 (Führungskraft-Feedback) became a survey kind of its own that only the admin creates
-and sends (section 15, item 20). This file is the single source of truth for what the app
-must do. Read it fully before touching code.
+and sends (section 15, item 20). His fifth round (Stand 17.10.2026) added items 23–26,
+built on 2026-10-19 together with items 20 and 22 of the fourth round (section 15, item
+21). This file is the single source of truth for what the app must do. Read it fully
+before touching code.
 
 ## 1. What this is
 
@@ -429,7 +431,7 @@ white label boxes. They are not used. The app draws the volcano itself, as one i
 in `components/results/volcano-diagram.tsx`, so it carries the data instead of only
 standing beside it. Protocol item 15 fixed what it shows: the whole volcano has the colour
 of the overall phase, "in diesem Fall sollte alles Gelb sein". The distribution of all
-three Ampel values stays in the donut and the table beside it.
+three Ampel values stays in the donut and the table below it.
 
 - The **magma chamber** under the ground line is one solid block in the colour of the
   overall phase, labelled with the number of participants in that phase, for example
@@ -446,16 +448,25 @@ three Ampel values stays in the donut and the table beside it.
   stays HTML beside the diagram, so it reflows and resizes with the page.
 
 The thesis gives the model's vocabulary; it is the legend next to the diagram and the key
-to the labels inside it:
+to the labels inside it. The legend follows the drawing from top to bottom, Zone 2 above
+Zone 1 (protocol item 23):
 
-- Zone 1, Magmakammer (unsichtbare Ebene): Emotionen, Bedürfnisse, Werte, Identität, Ängste, Machtfragen. Energiequelle und Risikoquelle.
 - Zone 2, Vulkanstruktur (sichtbare Ebene): Verhalten, Konflikte, Prozesse, Kommunikation, Rollen. Symptome und Ausdrucksformen.
+- Zone 1, Magmakammer (unsichtbare Ebene): Emotionen, Bedürfnisse, Werte, Identität, Ängste, Machtfragen. Energiequelle und Risikoquelle.
 - Druckreduktion (Pfeil nach oben, −): Partizipation, Transparenz, psychologische Sicherheit.
 - Druckerhöhung (Pfeil nach unten, +): Überlastung, Widersprüche, fehlende Sicherheit.
 
+The volcano card has the drawing on the left and its texts on the right (protocol item
+23), stacked below `lg`. The texts are, top to bottom: the badge of the overall phase,
+the client's own explanation of the volcano (protocol item 20, Demo Texte sheet of
+`Diagnose Tool English.xlsx`) and the legend above. His explanation lists the three
+phases; the app shows each one with its Ampel badge. His last sentence said the
+distribution stands on the right; it now says below, because item 23 moved the
+distribution card under the volcano card.
+
 Which volcano to show for the whole organization: the phase with the most participants.
 On a tie the more severe phase wins (ROT > GELB > GRÜN). This rule is our assumption
-(open question 4). Always show the counts for all three phases beside it.
+(open question 4). Always show the counts for all three phases with it.
 
 ## 10. Golden data and the one required test
 
@@ -603,7 +614,7 @@ app name and a one-line description. No sign-up link, no forgot-password link.
 ### `/orgs/[orgId]/surveys/[surveyId]` results dashboard
 Specified in section 13 for a resonance survey. A leader survey has a short page instead:
 the header with the „Führungskraft-Feedback" badge, the share panel with the form link and
-QR code, the leader card of section 13 item 6 and the closed table of the four
+QR code, the leader card of section 13 item 7 and the closed table of the four
 Wirkungsstufen, polled the same way. Only the admin may open it; org users are sent back
 to their organization page and the JSON route answers 403.
 
@@ -662,7 +673,7 @@ and the response counter make the real-time effect visible during a demo.
 Empty state (0 responses): the share panel front and center, a hint „Sobald die erste
 Antwort eingeht, erscheinen hier die Ergebnisse", and the quiet volcano with its legend.
 
-Sections, top to bottom. Protocol items 9, 10, 14 and 16 set this order: first the
+Sections, top to bottom. Protocol items 9, 10, 14, 16 and 25 set this order: first the
 warning system as a whole, then what the profiles mean, then the Mischprofile and their
 measures, then whether those measures worked, then the answers, and the two detail
 sections closed at the end.
@@ -670,8 +681,9 @@ sections closed at the end.
 Every section from 2 on has an „Einblenden / Ausblenden" button in its heading row
 (`components/results/results-section.tsx`; the client asked for it in the WhatsApp chat
 of 2026-09-12). The heading and the description stay visible when the body is hidden, so
-the reader still sees what is folded away. Sections 2 to 7 start open, section 8 starts
-closed, and section 9 starts closed in anonymous surveys and open in named ones.
+the reader still sees what is folded away. The description runs the full width of the
+page up to that button (protocol items 22 and 26). Sections 2 to 8 start open, section 9
+starts closed, and section 10 starts closed in anonymous surveys and open in named ones.
 
 1. **Header**: survey title, mode badge, share panel (public URL, copy button, QR code).
 2. **Frühwarnsystem**: the heading comes first because the client counts the Ampel and
@@ -679,9 +691,11 @@ closed, and section 9 starts closed in anonymous surveys and open in named ones.
    - **Kennzahlen (KPI row)**: Teilnahmen (count), ROT / GELB / GRÜN counts with
      percentages as Ampel badges on cards with a colored left bar, Gesamtphase of the
      organization (section 9 rule). The phase name stands beside each badge.
-   - the volcano diagram in the colour of the overall phase beside the zone legend, and a
-     donut chart of the Ampel distribution with a matching table (Vulkanmodell, Farbe,
-     Anzahl, %). Reproduces the client's Frühwarnsystem sheet and its pie chart.
+   - the volcano card: the diagram in the colour of the overall phase on the left, its
+     texts on the right (section 9, protocol item 23).
+   - below it, the card „Verteilung der Ampelwerte": a donut chart of the Ampel
+     distribution beside a matching table (Vulkanmodell, Farbe, Anzahl, %). Reproduces
+     the client's Frühwarnsystem sheet and its pie chart.
 3. **Profile**: a static glossary table of the six profiles, Profil | Muster |
    Profil-Beschreibung | Folgen. It says nothing about this survey and explains the letters
    used below.
@@ -692,12 +706,14 @@ closed, and section 9 starts closed in anonymous surveys and open in named ones.
    neues Mischprofil entsteht. Dieses Mischprofil bestimmt die Bedrohung, Intervention,
    Entwicklungsrolle, Story und KPIs."
 5. **Change-Risiko-Roadmap** (protocol item 18, was „Transformations-Roadmap"): one card
-   per **ordered** pair that occurs in the data, ROT first, full width. Title is the
-   Mischprofil name with the Ampel badge. The body is two chapters side by side (stacked
-   below `md`), in the client's own layout, so that a leader reads the change from left to
-   right:
+   per **ordered** pair that occurs in the data, ROT first, full width. The title is
+   „Mischprofil: " plus the Mischprofil name, with the Ampel badge right beside it
+   (protocol item 24). The body is two chapters side by side (stacked below `md`), in the
+   client's own layout, so that a leader reads the change from left to right. Each
+   chapter has its own frame and its heading in a grey bar with an icon, so the two are
+   visibly separate (protocol item 24):
 
-   | Mischprofil – Risikoanalyse | Journey – Entwicklungsweg |
+   | Risikoanalyse | Entwicklungsweg |
    |---|---|
    | Profil dominant + zweitdominant: „vom Status-Ängstlichen", „vom Überlasteten" | Entwicklungsrollen (Profil-Wandel): „zum Beziehungs-Gestalter", „zum Resilienz-Champion" |
    | Bedrohung (Eruptionswirkung) | Entwicklungsstory |
@@ -709,17 +725,24 @@ closed, and section 9 starts closed in anonymous surveys and open in named ones.
    `nameDative` and `rolleDative` fields of `lib/domain/profiles.ts`. Each role carries the
    letter swatch of its profile, so the reader can match left and right. No Magmakammer or
    Symptom rows. No change to the client's Mapping or Roadmap sheets was needed for this.
-6. **Feedback zur Wirkung** (section 6a): two cards side by side, 1.A and 1.B, each with
+6. **Intervention – Workshop-Gruppen** (protocol item 25): the Mischprofile of the
+   Roadmap grouped by their intervention, one row per workshop: Intervention – Workshop |
+   Mischprofile (name, the two letters and the count of each) | Ampel | Teilnehmende
+   (count; names in named mode, „Teilnehmer n" otherwise). Mischprofile share a row only
+   when their intervention text is identical. With the current mapping that is the two
+   orders of one pair, because the 15 intervention texts all differ. Sorted ROT first,
+   then by the number of participants. Computed in `scoring.ts` as `workshopGroups`.
+7. **Feedback zur Wirkung** (section 6a): two cards side by side, 1.A and 1.B, each with
    its question means, the 1–5 distribution as a small stacked bar and the copy button for
    its public link. 1.B also shows the mean total and its Wirkungsstufe with the client's
    interpretation. Under the cards a closed `<details>` holds the table of all four
    Wirkungsstufen. It follows the Roadmap because it measures whether those measures
    worked. Form 2 is not here: it is a survey of its own that only the admin sees
    (section 12).
-7. **Antworten-Übersicht**: per statement the mean and the 1–5 distribution as a small
+8. **Antworten-Übersicht**: per statement the mean and the 1–5 distribution as a small
    horizontal stacked bar, grouped by block with the profile name as group heading.
    Replaces the Google Forms response summary.
-8. **Profile Gewichtung**, starts closed (protocol item 16: the client reads the summary
+9. **Profile Gewichtung**, starts closed (protocol item 16: the client reads the summary
    without these charts and wants them as detail further down).
    - „Wie oft ein Profil dominant oder zweitdominant ist": one bar pair per profile, both
      bars in that profile's color, the Zweitprofil bar hatched and outlined so the two
@@ -729,7 +752,7 @@ closed, and section 9 starts closed in anonymous surveys and open in named ones.
      value labels with one decimal.
    - „Häufigkeit je Profil": Profil | Dominant | Zweitprofil | Ø gewichtet. The text
      alternative for both charts.
-9. **Teilnehmer**, last: TanStack Table. The section starts closed in anonymous surveys
+10. **Teilnehmer**, last: TanStack Table. The section starts closed in anonymous surveys
    and open in named ones, because the single rows are what a team lead needs and what
    everyone else scrolls past. Columns: Teilnehmer (name in named mode, otherwise
    „Teilnehmer n" by submission order), Zeitpunkt, weighted A–F (one decimal, raw block sum
@@ -754,7 +777,8 @@ runtime; copy what the app needs (the seed rows) into the project.
 | `Widerstand Diagnose Tool Protokoll 02-09-26.docx` | Client's protocol, first round (Stand 04.09.2026): requests 1–5, profile table, impact factors, older question variant, sheet screenshots, volcano images, Ampel logic, Roadmap tables. |
 | `Widerstand Diagnose Tool Protokoll 09-09-26.docx` | Client's protocol, second round (Stand 08.09.2026): repeats requests 1–5 and adds items 6–13 after the first demo, with screenshots of the pages he is commenting on. |
 | `Widerstand Diagnose Tool Protokoll 10-09-2026.docx` | Client's protocol, third round (Stand 10.09.2026): items 14–18 after the second demo. Frühwarnsystem heading above the Ampel cards, volcano in one colour, badges of equal size, weighting charts as collapsed detail, „Mischprofil-Matrix", „Change-Risiko-Roadmap" with two chapters side by side, and his question whether the sheets have to change for it (they do not). |
-| `Widerstand Diagnose Tool Protokoll 09-2026.docx` | Client's protocol, fourth round (2026-09-12). It repeats items 1–18 and adds 19–22: complete the Intervention on every Mischprofil card, replace the wrong volcano text with his own wording, move tables down as collapsed detail, and let the texts use the full page width. None of the four is built yet; see section 15. |
+| `Widerstand Diagnose Tool Protokoll 09-2026.docx` | Client's protocol, fourth round (2026-09-12). It repeats items 1–18 and adds 19–22: complete the Intervention on every Mischprofil card, replace the wrong volcano text with his own wording, move tables down as collapsed detail, and let the texts use the full page width. Items 20 and 22 are built; 19 and 21 are still open (section 15, item 17). |
+| (not in the folder) | Client's protocol, fifth round (Stand 17.10.2026): items 23–26, received on 2026-10-19 as two screenshots of the protocol pages. Volcano texts to the right of the drawing, the distribution below it, the two Roadmap chapters visibly separate under the title „Mixed profile: …", a table that groups Mischprofile with identical workshops, and full-width section texts. All four are built (section 15, item 21). |
 | `Diagnose Tool English.xlsx` | The client's own German/English translation sheet (2026-09-12), one sheet per area: Fragen Katalog, Profile-Auswertung-Gewichtung, Frühwarnsystem, Mapping (all 30 ordered pairs, every column), Feedback, Vorstellungstext, Demo Texte. It is the source of `lib/i18n/en.json`, and its Feedback sheet is the source of section 6a. Vorstellungstext is not used yet. |
 | `auswertung example/*.csv` | The 15-participant run, one CSV per sheet (section 10). |
 | `updated auswertung example/*.csv` | The same 15 responses exported again in September 2026. Responses, block sums, weighted values and Frühwarnsystem are byte-identical to the older export; only Mapping and Roadmap changed, and they carry the two new columns of section 8. |
@@ -815,10 +839,11 @@ Decisions taken so the build can start. Each one is cheap to change later.
     the two weighting charts. We moved the two charts and their „Häufigkeit je Profil" table
     into one closed section at the end; the combinations table stayed up as the
     Mischprofil-Matrix, because item 17 renames it without asking to hide it. Confirm.
-17. **Protocol items 19–22 (Stand 12.09.2026)**: received, not built yet. Item 19: fill in
-    the Intervention (workshop recommendations) on every Mischprofil card of the
-    Change-Risiko-Roadmap. Item 20: the text beside the volcano is wrong; he wrote the
-    replacement himself and it stands in the Demo Texte sheet of `Diagnose Tool
+17. **Protocol items 19–22 (Stand 12.09.2026)**: items 20 and 22 were built on
+    2026-10-19 together with items 23–26 (item 21 below); items 19 and 21 are still open.
+    Item 19: fill in the Intervention (workshop recommendations) on every Mischprofil card
+    of the Change-Risiko-Roadmap. Item 20: the text beside the volcano is wrong; he wrote
+    the replacement himself and it stands in the Demo Texte sheet of `Diagnose Tool
     English.xlsx`, in German and English. Item 21: move the remaining tables down as
     collapsed detail. Item 22: the texts should use the full width of the page.
 18. **The feedback forms, decisions taken while building them (section 6a)**:
@@ -867,6 +892,22 @@ Decisions taken so the build can start. Each one is cheap to change later.
     - The client also asked for an „ein/ausblenden" button on the feedback section.
       Built on 2026-09-14 for every dashboard section (section 13). Which tables move
       further down (protocol item 21) is still open.
+21. **Protocol items 23–26 (Stand 17.10.2026, built 2026-10-19)**. Decisions taken
+    without asking the client, because his sketch and wording answer them:
+    - Item 23, „mit richtigen Reihenfolge": the texts now stand beside the drawing, so
+      they follow it from top to bottom, Zone 2 above Zone 1, then the two arrows. His
+      Demo Texte sheet lists Zone 1 first; if he meant that order, swap the first two
+      entries of `volcano.legend` in both language files.
+    - Item 23 includes item 20. Item 23 moves the volcano text, and item 20 says that text
+      is wrong, so the moved text is his item-20 text. Its last sentence now says the
+      distribution is shown below instead of on the right.
+    - Item 25, „identische Workshops": only identical intervention texts share a row, as
+      in his example (A → E and E → A, both „Rollen-Klärungs-Workshop + Executive
+      Mediation"). Single workshop parts that recur across pairs, such as „Rollenklärung",
+      are not grouped.
+    - Item 26 repeats item 22. It is built for the explanation texts of the results page:
+      the section descriptions, the empty state, the reference check and the
+      description of a leader survey.
 
 ## 16. Working rules for Claude in this repo
 
